@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Available Courses</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body onload="refreshCourses()">
+    <!--! Sidebar-->
+    <aside class="sidebar" id="sidebar">
+      <button
+        class="toggle-btn"
+        onclick="toggleSidebar()"
+        aria-label="Toggle menu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="admin.html"
+        ><i class="fa-solid fa-user-shield"></i><span>Admin Dashboard</span></a
+      >
+
+      <a href="studentdata.html"
+        ><i class="fa-solid fa-user"></i> <span>Student Dashboard</span></a
+      >
+      <a href="availablecourses.html" class="active"
+        ><i class="fa-solid fa-book"></i> <span>Available Courses</span></a
+      >
+      <a href="coursedetails.html"
+        ><i class="fa-solid fa-circle-info"></i> <span>Course Details</span></a
+      >
+      <a href="mycourses.html"
+        ><i class="fa-solid fa-table-list"></i> <span>My Courses</span></a
+      >
+      <a href="../index.html"
+        ><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a
+      >
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1><i class="fa-solid fa-book"></i> Available Courses</h1>
+          <p>Explore and register for available courses</p>
+        </div>
+        <div class="student-info">
+          <i class="fa-solid fa-circle-user"></i> Ahmed Sameh
+        </div>
+      </header>
+
+      <div class="save-msg hidden" id="regMsg" role="status"></div>
+
+      <section class="search-section">
+        <div class="input-group search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by name, code or instructor..."
+            oninput="filterCourses()"
+          />
+        </div>
+
+        <select
+          class="filter-select"
+          id="deptSelect"
+          onchange="filterCourses()"
+          aria-label="Filter by department"
+        >
+          <option value="all">All Departments</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Information Systems">Information Systems</option>
+          <option value="Information Technology">Information Technology</option>
+          <option value="General Requirements">General Requirements</option>
+        </select>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>Explore Courses</h2>
+          <span id="resultCount">7 courses found</span>
+        </div>
+
+        <div class="courses-grid">
+          <div class="course-card" data-dept="Computer Science">
+            <div class="course-top">
+              <span class="course-category">Computer Science</span>
+              <span class="course-code">CS 214</span>
+            </div>
+
+            <h3>Data Structures</h3>
+            <p class="description">
+              Learn arrays, stacks, queues, linked lists and algorithms.
+            </p>
+
+            <div class="course-details">
+              <p class="instructor">
+                <i class="fa-solid fa-chalkboard-user"></i> Dr. Salwa
+              </p>
+              <p><i class="fa-solid fa-clock"></i> 3 Credit Hours</p>
+              <p>
+                <i class="fa-solid fa-users"></i> Seats left:
+                <b class="seats">0</b> / 25
+              </p>
+            </div>
+
+            <div class="course-footer">
+              <span class="status-badge available">Available</span>
+              <button class="register-btn" onclick="registerCourse(this)">
+                Register
+              </button>
+            </div>
+          </div>
+
+          <div class="course-card" data-dept="Information Systems">
+            <div class="course-top">
+              <span class="course-category">Database</span>
+              <span class="course-code">IS 211</span>
+            </div>
+
+            <h3>Database 1</h3>
+            <p class="description">
+              Understand database concepts, SQL queries and database design.
+            </p>
+
+            <div class="course-details">
+              <p class="instructor">
+                <i class="fa-solid fa-chalkboard-user"></i> Prof. Dr. Mona Nasr
+              </p>
+              <p><i class="fa-solid fa-clock"></i> 3 Credit Hours</p>
+              <p>
+                <i class="fa-solid fa-users"></i> Seats left:
+                <b class="seats">5</b> / 35
+              </p>
+            </div>
+
+            <div class="course-footer">
+              <span class="status-badge available">Available</span>
+              <button class="register-btn" onclick="registerCourse(this)">
+                Register
+              </button>
+            </div>
+          </div>
+
+          <div class="course-card" data-dept="Information Systems">
+            <div class="course-top">
+              <span class="course-category">Information Systems</span>
+              <span class="course-code">IS 351</span>
+            </div>
+
+            <h3>System Analysis</h3>
+            <p class="description">
+              Learn how to analyze requirements and design information systems.
+            </p>
+
+            <div class="course-details">
+              <p class="instructor">
+                <i class="fa-solid fa-chalkboard-user"></i> Dr. Safaa Azzam
+              </p>
+              <p><i class="fa-solid fa-clock"></i> 3 Credit Hours</p>
+              <p>
+                <i class="fa-solid fa-users"></i> Seats left:
+                <b class="seats">12</b> / 40
+              </p>
+            </div>
+
+            <div class="course-footer">
+              <span class="status-badge available">Available</span>
+              <button class="register-btn" onclick="registerCourse(this)">
+                Register
+              </button>
+            </div>
+          </div>
+
+          <div class="course-card" data-dept="Computer Science">
+            <div class="course-top">
+              <span class="course-category">Computer Science</span>
+              <span class="course-code">CS 221</span>
+            </div>
+
+            <h3>Logic Design</h3>
+            <p class="description">
+              Study logic gates, Boolean algebra and digital circuit design.
+            </p>
+
+            <div class="course-details">
+              <p class="instructor">
+                <i class="fa-solid fa-chalkboard-user"></i> Dr. Soha
+              </p>
+              <p><i class="fa-solid fa-clock"></i> 3 Credit Hours</p>
+              <p>
+                <i class="fa-solid fa-users"></i> Seats left:
+                <b class="seats">8</b> / 30
+              </p>
+            </div>
+
+            <div class="course-footer">
+              <span class="status-badge available">Available</span>
+              <button class="register-btn" onclick="registerCourse(this)">
+                Register
+              </button>
+            </div>
+          </div>
+
+          <div class="course-card" data-dept="Computer Science">
+            <div class="course-top">
+              <span class="course-category">Programming</span>
+              <span class="course-code">CS 213</span>
+            </div>
+
+            <h3>Programming Language 2</h3>
+            <p class="description">
+              Build on programming basics with advanced concepts and problem
+              solving.
+            </p>
+
+            <div class="course-details">
+              <p class="instructor">
+                <i class="fa-solid fa-chalkboard-user"></i> Dr.Mai Hamdalla
+              </p>
+              <p><i class="fa-solid fa-clock"></i> 3 Credit Hours</p>
+              <p>
+                <i class="fa-solid fa-users"></i> Seats left:
+                <b class="seats">15</b> / 38
+              </p>
+            </div>
+
+            <div class="course-footer">
+              <span class="status-badge available">Available</span>
+              <button class="register-btn" onclick="registerCourse(this)">
+                Register
+              </button>
+            </div>
+          </div>
+
+          <div class="course-card" data-dept="Information Technology">
+            <div class="course-top">
+              <span class="course-category">Networks</span>
+              <span class="course-code">TEC 221</span>
+            </div>
+
+            <h3>Data Communication</h3>
+            <p class="description">
+              Learn how data is transmitted between devices over networks.
+            </p>
+
+            <div class="course-details">
+              <p class="instructor">
+                <i class="fa-solid fa-chalkboard-user"></i> Dr. Mahmoud
+                El-Khouly &amp; Prof. Dr. Alaa Abdel Aziz
+              </p>
+              <p><i class="fa-solid fa-clock"></i> 3 Credit Hours</p>
+              <p>
+                <i class="fa-solid fa-users"></i> Seats left:
+                <b class="seats">20</b> / 45
+              </p>
+            </div>
+
+            <div class="course-footer">
+              <span class="status-badge available">Available</span>
+              <button class="register-btn" onclick="registerCourse(this)">
+                Register
+              </button>
+            </div>
+          </div>
+
+          <div class="course-card" data-dept="General Requirements">
+            <div class="course-top">
+              <span class="course-category">General</span>
+              <span class="course-code">-</span>
+            </div>
+
+            <h3>Human Rights</h3>
+            <p class="description">
+              Introduction to human rights principles, laws and
+              responsibilities.
+            </p>
+
+            <div class="course-details">
+              <p class="instructor">
+                <i class="fa-solid fa-chalkboard-user"></i> Dr.Samy Mohamed
+              </p>
+              <p><i class="fa-solid fa-clock"></i> 2 Credit Hours</p>
+              <p>
+                <i class="fa-solid fa-users"></i> Seats left:
+                <b class="seats">30</b> / 60
+              </p>
+            </div>
+
+            <div class="course-footer">
+              <span class="status-badge available">Available</span>
+              <button class="register-btn" onclick="registerCourse(this)">
+                Register
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-msg" id="noResults">
+          No courses match your search.
+        </div>
+      </section>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

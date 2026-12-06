@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign Up</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="login-page">
+    <form class="login" onsubmit="return signup();" novalidate>
+      <div class="logo-circle"><i class="fa-solid fa-user-plus"></i></div>
+      <h2>Create Account</h2>
+      <p class="subtitle">Sign up as a student to register for your courses</p>
+      <br />
+
+      <label for="fullname">Full Name</label>
+      <div class="input-group" id="nameGroup">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="fullname" placeholder="Enter your full name" />
+      </div>
+      <div class="error" id="nameError"></div>
+
+      <label for="email">Email Address</label>
+      <div class="input-group" id="emailGroup">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="email" placeholder="Enter your email address" />
+      </div>
+      <div class="error" id="emailError"></div>
+
+      <label for="phone">Phone Number</label>
+      <div class="input-group" id="phoneGroup">
+        <i class="fa-solid fa-phone"></i>
+        <input type="tel" id="phone" placeholder="Enter your phone number" />
+      </div>
+      <div class="error" id="phoneError"></div>
+
+      <label for="address">Address</label>
+      <div class="input-group" id="addressGroup">
+        <i class="fa-solid fa-location-dot"></i>
+        <input type="text" id="address" placeholder="Enter your address" />
+      </div>
+      <div class="error" id="addressError"></div>
+
+
+      <label for="dob">Date of Birth</label>
+      <div class="input-group" id="dobGroup">
+        <i class="fa-solid fa-calendar"></i>
+        <input type="date" id="dob" />
+      </div>
+      <div class="error" id="dobError"></div>
+
+      <label for="gender">Gender</label>
+      <div class="input-group" id="genderGroup">
+        <i class="fa-solid fa-venus-mars"></i>
+        <select id="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select>
+      </div>
+      <div class="error" id="genderError"></div>
+
+      <label for="university">University</label>
+      <div class="input-group" id="universityGroup">
+        <i class="fa-solid fa-building-columns"></i>
+        <input type="text" id="university" placeholder="Enter your university" />
+      </div>
+      <div class="error" id="universityError"></div>
+
+      <label for="faculty">Faculty</label>
+      <div class="input-group" id="facultyGroup">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <input type="text" id="faculty" placeholder="Enter your faculty" />
+      </div>
+      <div class="error" id="facultyError"></div>
+
+      <label for="department">Department</label>
+      <div class="input-group" id="departmentGroup">
+        <i class="fa-solid fa-book"></i>
+        <input type="text" id="department" placeholder="Enter your department" />
+      </div>
+      <div class="error" id="departmentError"></div>
+
+      <label for="academicYear">Academic Year</label>
+      <div class="input-group" id="academicYearGroup">
+        <i class="fa-solid fa-calendar-days"></i>
+        <select id="academicYear"><option value="">Select academic year</option><option>First Year</option><option>Second Year</option><option>Third Year</option><option>Fourth Year</option><option>Fifth Year</option></select>
+      </div>
+      <div class="error" id="academicYearError"></div>
+
+      <label for="semester">Semester</label>
+      <div class="input-group" id="semesterGroup">
+        <i class="fa-solid fa-calendar-week"></i>
+        <select id="semester"><option value="">Select semester</option><option>First Semester</option><option>Second Semester</option><option>Summer Semester</option></select>
+      </div>
+      <div class="error" id="semesterError"></div>
+
+      <label for="studentId">Student ID</label>
+      <div class="input-group" id="idGroup">
+        <i class="fa-solid fa-id-card"></i>
+        <input type="text" id="studentId" placeholder="Enter your 9-digit ID" />
+      </div>
+      <div class="error" id="idError"></div>
+
+      <label for="pass1">Password</label>
+      <div class="input-group" id="pass1Group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="pass1" placeholder="At least 6 characters" />
+        <button
+          type="button"
+          class="eye"
+          onclick="showPass('pass1', 'eye1')"
+          aria-label="Show password"
+        >
+          <i class="fa-solid fa-eye" id="eye1"></i>
+        </button>
+      </div>
+      <div class="error" id="pass1Error"></div>
+
+      <label for="pass2">Confirm Password</label>
+      <div class="input-group" id="pass2Group">
+        <i class="fa-solid fa-lock"></i>
+        <input
+          type="password"
+          id="pass2"
+          placeholder="Re-enter your password"
+        />
+        <button
+          type="button"
+          class="eye"
+          onclick="showPass('pass2', 'eye2')"
+          aria-label="Show password"
+        >
+          <i class="fa-solid fa-eye" id="eye2"></i>
+        </button>
+      </div>
+      <div class="error" id="pass2Error"></div>
+
+      <button type="submit" class="btn">Sign Up</button>
+
+      <p class="subtitle">
+        Already have an account?
+        <a href="login.html" class="auth-link">Sign in</a>
+      </p>
+    </form>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

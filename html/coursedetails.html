@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Details</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body onload="showDetails()">
+    <aside class="sidebar" id="sidebar">
+      <button
+        class="toggle-btn"
+        onclick="toggleSidebar()"
+        aria-label="Toggle menu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="admin.html"
+        ><i class="fa-solid fa-user-shield"></i><span>Admin Dashboard</span></a
+      >
+      <a href="studentdata.html"
+        ><i class="fa-solid fa-user"></i><span>Student Dashboard </span></a
+      >
+      <a href="availablecourses.html"
+        ><i class="fa-solid fa-book"></i><span>Available Courses</span></a
+      >
+      <a href="coursedetails.html" class="active"
+        ><i class="fa-solid fa-circle-info"></i><span>Course Details</span></a
+      >
+      <a href="mycourses.html"
+        ><i class="fa-solid fa-table-list"></i><span>My Courses</span></a
+      >
+      <a href="../index.html"
+        ><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a
+      >
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1><i class="fa-solid fa-circle-info"></i> Course Details</h1>
+          <p>Choose a course to view its information</p>
+        </div>
+        <div class="student-info">
+          <i class="fa-solid fa-circle-user"></i> Student
+        </div>
+      </header>
+      <section class="info-card details-card">
+        <label for="courseSelect">Select Course</label>
+        <select
+          class="filter-select details-select"
+          id="courseSelect"
+          onchange="showDetails()"
+        >
+          <option value="">Choose a course</option>
+          <option value="CS214">CS 214 - Data Structures</option>
+          <option value="IS211">IS 211 - Database 1</option>
+          <option value="IS351">IS 351 - System Analysis</option>
+          <option value="CS221">CS 221 - Logic Design</option>
+          <option value="CS213">CS 213 - Programming Language 2</option>
+          <option value="TEC221">TEC 221 - Data Communication</option>
+          <option value="GEN101">GEN 101 - Human Rights</option>
+        </select>
+        <div id="courseDetailsPanel" class="details-panel">
+          <p class="desc-text">Select a course to view its details.</p>
+        </div>
+      </section>
+    </main>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

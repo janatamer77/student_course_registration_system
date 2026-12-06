@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Courses</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body onload="updateSummary()">
+    <!--! sidebar-->
+    <aside class="sidebar" id="sidebar">
+      <button
+        class="toggle-btn"
+        onclick="toggleSidebar()"
+        aria-label="Toggle menu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="admin.html"
+        ><i class="fa-solid fa-user-shield"></i><span>Admin Dashboard</span></a
+      >
+
+      <a href="../html/studentdata.html"
+        ><i class="fa-solid fa-user"></i> <span>Student Dashboard</span></a
+      >
+      <a href="../html/availablecourses.html"
+        ><i class="fa-solid fa-book"></i> <span>Available Courses</span></a
+      >
+      <a href="coursedetails.html"
+        ><i class="fa-solid fa-circle-info"></i> <span>Course Details</span></a
+      >
+      <a href="../html/mycourses.html" class="active"
+        ><i class="fa-solid fa-table-list"></i> <span>My Courses</span></a
+      >
+      <a href="../index.html"
+        ><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a
+      >
+    </aside>
+
+    <!--! Student Table-->
+    <main class="content">
+      <section>
+        <h1><i class="fa-solid fa-table-list"></i> My Registered Courses</h1>
+
+        <div class="cards">
+          <div class="card">
+            <div class="card-icon blue">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+              <h3 id="courseCount">0</h3>
+              <p>Courses</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon orange">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <h3 id="creditCount">0</h3>
+              <p>Credit hours</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course Name</th>
+                <th>Instructor</th>
+                <th>Day & Time</th>
+                <th>Room</th>
+                <th>Credits</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="coursesBody">
+              <tr>
+                <td>CS 214</td>
+                <td>Data Structures</td>
+                <td>Dr. Salwa</td>
+                <td>Tuesday<br />10:00 - 12:00</td>
+                <td>Hall 17B</td>
+                <td><span class="badge credits">3</span></td>
+                <td>
+                  <button class="drop-btn" onclick="dropCourse(this)">
+                    <i class="fa-solid fa-trash"></i> Drop
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>IS 211</td>
+                <td>Database 1</td>
+                <td>Prof. Dr. Mona Nasr</td>
+                <td>Wednesday<br />10:00 - 12:00</td>
+                <td>Hall 17B</td>
+                <td><span class="badge credits">3</span></td>
+                <td>
+                  <button class="drop-btn" onclick="dropCourse(this)">
+                    <i class="fa-solid fa-trash"></i> Drop
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>IS 351</td>
+                <td>System Analysis</td>
+                <td>Dr. Safaa Azzam</td>
+                <td>Monday<br />10:00 - 12:00</td>
+                <td>Hall 2</td>
+                <td><span class="badge credits">3</span></td>
+                <td>
+                  <button class="drop-btn" onclick="dropCourse(this)">
+                    <i class="fa-solid fa-trash"></i> Drop
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>CS 221</td>
+                <td>Logic Design</td>
+                <td>Dr. Soha</td>
+                <td>Tuesday<br />08:00 - 10:00</td>
+                <td>Hall 2</td>
+                <td><span class="badge credits">3</span></td>
+                <td>
+                  <button class="drop-btn" onclick="dropCourse(this)">
+                    <i class="fa-solid fa-trash"></i> Drop
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>CS 213</td>
+                <td>Programming Language 2</td>
+                <td>Dr.Mai Hamdalla</td>
+                <td>Wednesday<br />12:00 - 14:00</td>
+                <td>Hall 17B</td>
+                <td><span class="badge credits">3</span></td>
+                <td>
+                  <button class="drop-btn" onclick="dropCourse(this)">
+                    <i class="fa-solid fa-trash"></i> Drop
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>TEC 221</td>
+                <td>Data Communication</td>
+                <td>Dr. Mahmoud El-Khouly<br />Prof. Dr. Alaa Abdel Aziz</td>
+                <td>Monday<br />08:00 - 10:00</td>
+                <td>Hall 1</td>
+                <td><span class="badge credits">3</span></td>
+                <td>
+                  <button class="drop-btn" onclick="dropCourse(this)">
+                    <i class="fa-solid fa-trash"></i> Drop
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>-</td>
+                <td>Human Rights</td>
+                <td>Dr.Samy Mohamed</td>
+                <td>
+                  Sunday <br />
+                  08:00 - 10:00
+                </td>
+                <td>Hall 1</td>
+                <td><span class="badge credits">2</span></td>
+                <td>
+                  <button class="drop-btn" onclick="dropCourse(this)">
+                    <i class="fa-solid fa-trash"></i> Drop
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="empty-msg" id="emptyMsg">
+            You have no registered courses.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
