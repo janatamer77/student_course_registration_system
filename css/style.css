@@ -1,17 +1,12 @@
-/* :root {
-  --main: #4f8cff;     
-  --main2: #7a5cff;     
-  --light: #f3f8ff;     
-  --text: #1f2a44;
-  --muted: #64748b;
-} */
 
 :root {
-  --main: #14b8a6;
-  --main2: #0d9488;
-  --light: #f3f8ff;
-  --text: #1f2a44;
-  --muted: #64748b;
+  --main: #1F5F8B;
+  --main2: #4EA5D9;
+  --light: #EAF4FA;
+  --dark: #142D4E;
+  --muted: #64748B;
+  --white: #FFFFFF;
+  --background: #F4F8FC;
 }
 
 * {
@@ -891,6 +886,45 @@ Add to style
   background: #c7d2fe;
 }
  
+
+/* ================= ADMIN BUTTONS ================= */
+
+.admin-actions {
+  white-space: nowrap;
+}
+
+.small-btn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 13px;
+  background: var(--main);
+  color: var(--white);
+  transition: 0.2s;
+}
+
+.small-btn:hover {
+  background: var(--main2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(31, 95, 139, 0.2);
+}
+
+.delete-small-btn {
+  background: var(--dark);
+  color: var(--white);
+}
+
+.delete-small-btn:hover {
+  background: var(--main2);
+}
+
+.small-btn:focus-visible {
+  outline: 3px solid var(--main2);
+  outline-offset: 2px;
+}
+
 /*! Course Details */
 .details-select {
   margin-bottom: 25px;
@@ -915,4 +949,172 @@ Add to style
 .auth-link {
   color: var(--main);
   font-weight: bold;
+}
+
+.admin-form-card {
+  margin-bottom: 28px;
+}
+
+.admin-form-card form {
+  width: 100%;
+}
+
+.admin-form-card .info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+  margin-top: 18px;
+}
+
+.admin-form-card label,
+.details-card > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.admin-form-card .edit-input,
+.admin-form-card .filter-select {
+  width: 100%;
+  min-height: 44px;
+}
+
+.admin-form-card .btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-form-card .edit-btn,
+.admin-form-card .cancel-btn {
+  min-width: 130px;
+}
+
+.admin-actions {
+  white-space: nowrap;
+}
+
+.delete-small-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.delete-small-btn:hover {
+  background: #fecaca;
+}
+
+/* ! COURSE DETAILS */
+.details-card {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.details-select {
+  width: 100%;
+  max-width: 100%;
+  margin: 10px 0 24px;
+  min-height: 48px;
+}
+
+.details-panel {
+  background: #f8fbff;
+  border: 1px solid #e5edf5;
+  border-radius: 14px;
+  padding: 24px;
+  min-height: 110px;
+}
+
+.details-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.course-icon {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  color: var(--main2);
+  background: #ccfbf1;
+  font-size: 24px;
+}
+
+.details-heading h2 {
+  margin: 10px 0 4px;
+  color: var(--text);
+}
+
+.details-code {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.details-panel .desc-text {
+  margin: 12px 0 20px;
+}
+
+.details-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.details-facts > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: white;
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.details-facts i {
+  color: var(--main);
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.details-facts b {
+  display: block;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.signup-prompt {
+  margin-top: 18px;
+}
+
+@media (max-width: 900px) {
+  .details-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-form-card .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-card {
+    padding: 20px;
+  }
+
+  .details-panel {
+    padding: 16px;
+  }
+
+  .details-heading {
+    align-items: flex-start;
+  }
 }

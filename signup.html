@@ -15,7 +15,7 @@
     <form class="login" onsubmit="return signup();" novalidate>
       <div class="logo-circle"><i class="fa-solid fa-user-plus"></i></div>
       <h2>Create Account</h2>
-      <p class="subtitle">Sign up to register for your courses</p>
+      <p class="subtitle">Sign up as a student to register for your courses</p>
       <br />
 
       <label for="fullname">Full Name</label>
@@ -24,6 +24,77 @@
         <input type="text" id="fullname" placeholder="Enter your full name" />
       </div>
       <div class="error" id="nameError"></div>
+
+      <label for="email">Email Address</label>
+      <div class="input-group" id="emailGroup">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="email" placeholder="Enter your email address" />
+      </div>
+      <div class="error" id="emailError"></div>
+
+      <label for="phone">Phone Number</label>
+      <div class="input-group" id="phoneGroup">
+        <i class="fa-solid fa-phone"></i>
+        <input type="tel" id="phone" placeholder="Enter your phone number" />
+      </div>
+      <div class="error" id="phoneError"></div>
+
+      <label for="address">Address</label>
+      <div class="input-group" id="addressGroup">
+        <i class="fa-solid fa-location-dot"></i>
+        <input type="text" id="address" placeholder="Enter your address" />
+      </div>
+      <div class="error" id="addressError"></div>
+
+
+      <label for="dob">Date of Birth</label>
+      <div class="input-group" id="dobGroup">
+        <i class="fa-solid fa-calendar"></i>
+        <input type="date" id="dob" />
+      </div>
+      <div class="error" id="dobError"></div>
+
+      <label for="gender">Gender</label>
+      <div class="input-group" id="genderGroup">
+        <i class="fa-solid fa-venus-mars"></i>
+        <select id="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select>
+      </div>
+      <div class="error" id="genderError"></div>
+
+      <label for="university">University</label>
+      <div class="input-group" id="universityGroup">
+        <i class="fa-solid fa-building-columns"></i>
+        <input type="text" id="university" placeholder="Enter your university" />
+      </div>
+      <div class="error" id="universityError"></div>
+
+      <label for="faculty">Faculty</label>
+      <div class="input-group" id="facultyGroup">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <input type="text" id="faculty" placeholder="Enter your faculty" />
+      </div>
+      <div class="error" id="facultyError"></div>
+
+      <label for="department">Department</label>
+      <div class="input-group" id="departmentGroup">
+        <i class="fa-solid fa-book"></i>
+        <input type="text" id="department" placeholder="Enter your department" />
+      </div>
+      <div class="error" id="departmentError"></div>
+
+      <label for="academicYear">Academic Year</label>
+      <div class="input-group" id="academicYearGroup">
+        <i class="fa-solid fa-calendar-days"></i>
+        <select id="academicYear"><option value="">Select academic year</option><option>First Year</option><option>Second Year</option><option>Third Year</option><option>Fourth Year</option><option>Fifth Year</option></select>
+      </div>
+      <div class="error" id="academicYearError"></div>
+
+      <label for="semester">Semester</label>
+      <div class="input-group" id="semesterGroup">
+        <i class="fa-solid fa-calendar-week"></i>
+        <select id="semester"><option value="">Select semester</option><option>First Semester</option><option>Second Semester</option><option>Summer Semester</option></select>
+      </div>
+      <div class="error" id="semesterError"></div>
 
       <label for="studentId">Student ID</label>
       <div class="input-group" id="idGroup">

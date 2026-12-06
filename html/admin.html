@@ -4,13 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Dashboard</title>
+
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="../css/style.css" />
   </head>
-  <body onload="updateAdminSummary()">
+
+  <body
+    onload="
+      updateAdminSummary();
+      updateAdminName();
+    "
+  >
     <aside class="sidebar" id="sidebar">
       <button
         class="toggle-btn"
@@ -19,38 +26,72 @@
       >
         <i class="fa-solid fa-bars"></i>
       </button>
-      <a href="admin.html" class="active"
-        ><i class="fa-solid fa-user-shield"></i><span>Admin Dashboard</span></a
-      >
-      <a href="../login.html"
-        ><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a
-      >
+
+      <a href="admin.html" class="active">
+        <i class="fa-solid fa-user-shield"></i>
+        <span>Admin Dashboard</span>
+      </a>
+
+      <a href="studentdata.html">
+        <i class="fa-solid fa-user"></i>
+        <span>Student Dashboard</span>
+      </a>
+
+      <a href="availablecourses.html">
+        <i class="fa-solid fa-book"></i>
+        <span>Available Courses</span>
+      </a>
+
+      <a href="coursedetails.html">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Course Details</span>
+      </a>
+
+      <a href="mycourses.html">
+        <i class="fa-solid fa-table-list"></i>
+        <span>My Courses</span>
+      </a>
+
+      <a href="../index.html">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </a>
     </aside>
+
     <main class="content">
       <header class="page-header">
         <div>
           <h1><i class="fa-solid fa-user-shield"></i> Admin Dashboard</h1>
           <p>Manage courses and review registration activity</p>
         </div>
-        <div class="student-info">
-          <i class="fa-solid fa-circle-user"></i> Administrator
+
+        <div class="student-info" id="adminAccountName">
+          <i class="fa-solid fa-circle-user"></i>
+          Unknown
         </div>
       </header>
+
       <section class="cards">
         <div class="card">
-          <div class="card-icon blue"><i class="fa-solid fa-book"></i></div>
+          <div class="card-icon blue">
+            <i class="fa-solid fa-book"></i>
+          </div>
           <div>
             <h3 id="adminCourseCount">0</h3>
             <p>Total Courses</p>
           </div>
         </div>
+
         <div class="card">
-          <div class="card-icon orange"><i class="fa-solid fa-users"></i></div>
+          <div class="card-icon orange">
+            <i class="fa-solid fa-users"></i>
+          </div>
           <div>
             <h3 id="adminStudentCount">0</h3>
             <p>Registered Students</p>
           </div>
         </div>
+
         <div class="card">
           <div class="card-icon blue">
             <i class="fa-solid fa-clipboard-check"></i>
@@ -61,32 +102,37 @@
           </div>
         </div>
       </section>
-      <section class="info-card">
+
+      <section class="info-card admin-form-card">
         <h2><i class="fa-solid fa-plus-circle"></i> Add / Update Course</h2>
+
         <form id="courseForm" onsubmit="return saveCourse();">
           <input type="hidden" id="courseId" />
+
           <div class="info-grid">
             <div>
-              <label for="courseCode">Course Code</label
-              ><input
+              <label for="courseCode">Course Code</label>
+              <input
                 class="edit-input"
                 id="courseCode"
                 required
                 placeholder="e.g. CS 214"
               />
             </div>
+
             <div>
-              <label for="courseName">Course Name</label
-              ><input
+              <label for="courseName">Course Name</label>
+              <input
                 class="edit-input"
                 id="courseName"
                 required
                 placeholder="Course name"
               />
             </div>
+
             <div>
-              <label for="courseDepartment">Department</label
-              ><select class="filter-select" id="courseDepartment" required>
+              <label for="courseDepartment">Department</label>
+              <select class="filter-select" id="courseDepartment" required>
                 <option value="">Choose department</option>
                 <option>Computer Science</option>
                 <option>Information Systems</option>
@@ -94,18 +140,20 @@
                 <option>General Requirements</option>
               </select>
             </div>
+
             <div>
-              <label for="courseInstructor">Instructor</label
-              ><input
+              <label for="courseInstructor">Instructor</label>
+              <input
                 class="edit-input"
                 id="courseInstructor"
                 required
                 placeholder="Instructor name"
               />
             </div>
+
             <div>
-              <label for="courseCredits">Credit Hours</label
-              ><input
+              <label for="courseCredits">Credit Hours</label>
+              <input
                 class="edit-input"
                 id="courseCredits"
                 type="number"
@@ -113,9 +161,10 @@
                 required
               />
             </div>
+
             <div>
-              <label for="courseCapacity">Capacity</label
-              ><input
+              <label for="courseCapacity">Capacity</label>
+              <input
                 class="edit-input"
                 id="courseCapacity"
                 type="number"
@@ -123,18 +172,21 @@
                 required
               />
             </div>
+
             <div>
-              <label for="courseDescription">Description</label
-              ><input
+              <label for="courseDescription">Description</label>
+              <input
                 class="edit-input"
                 id="courseDescription"
                 placeholder="Short course description"
               />
             </div>
           </div>
+
           <div class="btn-row" style="margin-top: 18px">
-            <button class="edit-btn" type="submit">Save Course</button
-            ><button
+            <button class="edit-btn" type="submit">Save Course</button>
+
+            <button
               class="cancel-btn"
               type="reset"
               onclick="document.getElementById('courseId').value = ''"
@@ -144,8 +196,13 @@
           </div>
         </form>
       </section>
+
       <section>
-        <div class="section-header"><h2>Manage Courses</h2></div>
+        <div class="section-header">
+          <h2>Manage Courses</h2>
+          <span id="adminTableCount">0 courses</span>
+        </div>
+
         <div class="table">
           <table id="adminCoursesTable">
             <thead>
@@ -159,11 +216,13 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody></tbody>
+
+            <tbody id="adminCoursesBody"></tbody>
           </table>
         </div>
       </section>
     </main>
+
     <script src="../js/main.js"></script>
   </body>
 </html>
