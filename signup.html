@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign Up</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="login-page">
+    <form class="login" onsubmit="return signup();" novalidate>
+      <div class="logo-circle"><i class="fa-solid fa-user-plus"></i></div>
+      <h2>Create Account</h2>
+      <p class="subtitle">Sign up to register for your courses</p>
+      <br />
+
+      <label for="fullname">Full Name</label>
+      <div class="input-group" id="nameGroup">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="fullname" placeholder="Enter your full name" />
+      </div>
+      <div class="error" id="nameError"></div>
+
+      <label for="studentId">Student ID</label>
+      <div class="input-group" id="idGroup">
+        <i class="fa-solid fa-id-card"></i>
+        <input type="text" id="studentId" placeholder="Enter your 9-digit ID" />
+      </div>
+      <div class="error" id="idError"></div>
+
+      <label for="pass1">Password</label>
+      <div class="input-group" id="pass1Group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="pass1" placeholder="At least 6 characters" />
+        <button
+          type="button"
+          class="eye"
+          onclick="showPass('pass1', 'eye1')"
+          aria-label="Show password"
+        >
+          <i class="fa-solid fa-eye" id="eye1"></i>
+        </button>
+      </div>
+      <div class="error" id="pass1Error"></div>
+
+      <label for="pass2">Confirm Password</label>
+      <div class="input-group" id="pass2Group">
+        <i class="fa-solid fa-lock"></i>
+        <input
+          type="password"
+          id="pass2"
+          placeholder="Re-enter your password"
+        />
+        <button
+          type="button"
+          class="eye"
+          onclick="showPass('pass2', 'eye2')"
+          aria-label="Show password"
+        >
+          <i class="fa-solid fa-eye" id="eye2"></i>
+        </button>
+      </div>
+      <div class="error" id="pass2Error"></div>
+
+      <button type="submit" class="btn">Sign Up</button>
+
+      <p class="subtitle">
+        Already have an account?
+        <a href="login.html" class="auth-link">Sign in</a>
+      </p>
+    </form>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Profile</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <!-- ! Sidbar -->
+    <aside class="sidebar" id="sidebar">
+      <button
+        class="toggle-btn"
+        onclick="toggleSidebar()"
+        aria-label="Toggle menu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="studendata.html" class="active"
+        ><i class="fa-solid fa-user"></i> <span>Student Profile</span></a
+      >
+      <a href="availablecourses.html"
+        ><i class="fa-solid fa-book"></i> <span>Available Courses</span></a
+      >
+      <a href="#"
+        ><i class="fa-solid fa-circle-info"></i> <span>Course Details</span></a
+      >
+      <a href="mycourses.html"
+        ><i class="fa-solid fa-table-list"></i> <span>My Courses</span></a
+      >
+      <a href="admin.html"
+        ><i class="fa-solid fa-user-shield"></i> <span>Admin Page</span></a
+      >
+      <a href="../login.html"
+        ><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a
+      >
+    </aside>
+
+    <main class="content">
+      <h1><i class="fa-solid fa-user"></i> Student Profile</h1>
+      <p class="page-sub">Manage your personal information</p>
+
+      <div class="save-msg hidden" id="saveMsg" role="status">
+        <i class="fa-solid fa-circle-check"></i> Profile updated successfully.
+      </div>
+
+      <section class="profile-card">
+        <div class="avatar" id="avatar">AS</div>
+        <div>
+          <h2 id="profileName">Ahmed Sameh</h2>
+          <p>Student ID: 2026001</p>
+          <span class="status"
+            ><i class="fa-solid fa-circle-check"></i> Active Student</span
+          >
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h2><i class="fa-solid fa-id-card"></i> Personal Information</h2>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <label for="nameInput">Full Name</label>
+            <p id="nameText">Ahmed Sameh</p>
+            <input type="text" id="nameInput" class="edit-input hidden" />
+            <small class="field-error" id="nameError"></small>
+          </div>
+
+          <div class="info-item">
+            <label for="emailInput">Email Address</label>
+            <p id="emailText">ahmed@gmail.com</p>
+            <input type="text" id="emailInput" class="edit-input hidden" />
+            <small class="field-error" id="emailError"></small>
+          </div>
+
+          <div class="info-item">
+            <label for="phoneInput">Phone Number</label>
+            <p id="phoneText">01012345678</p>
+            <input type="text" id="phoneInput" class="edit-input hidden" />
+            <small class="field-error" id="phoneError"></small>
+          </div>
+
+          <div class="info-item">
+            <label>Date of Birth</label>
+            <p>01 / 01 / 2007</p>
+          </div>
+
+          <div class="info-item">
+            <label>Gender</label>
+            <p>Male</p>
+          </div>
+
+          <div class="info-item">
+            <label for="addressInput">Address</label>
+            <p id="addressText">Giza, Egypt</p>
+            <input type="text" id="addressInput" class="edit-input hidden" />
+            <small class="field-error" id="addressError"></small>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h2><i class="fa-solid fa-graduation-cap"></i> Academic Information</h2>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <label>University</label>
+            <p>Helwan University</p>
+          </div>
+          <div class="info-item">
+            <label>Faculty</label>
+            <p>Computer Science</p>
+          </div>
+          <div class="info-item">
+            <label>Department</label>
+            <p>Computer Science</p>
+          </div>
+          <div class="info-item">
+            <label>Academic Year</label>
+            <p>First Year</p>
+          </div>
+          <div class="info-item">
+            <label>Semester</label>
+            <p>Second Semester</p>
+          </div>
+          <div class="info-item">
+            <label>GPA</label>
+            <p>3.5</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="btn-row">
+        <button class="edit-btn" id="editBtn" onclick="editProfile()">
+          <i class="fa-solid fa-pen"></i> Edit Profile
+        </button>
+        <button class="edit-btn hidden" id="saveBtn" onclick="saveProfile()">
+          <i class="fa-solid fa-floppy-disk"></i> Save Changes
+        </button>
+        <button class="cancel-btn hidden" id="cancelBtn" onclick="cancelEdit()">
+          <i class="fa-solid fa-xmark"></i> Cancel
+        </button>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
